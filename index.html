@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PictoBlox Music Adventures - Grade 2 Interactive Book</title>
+    <meta name="description" content="Interactive children's book teaching Grade 2 students how to use Music Blocks in PictoBlox coding platform">
+    <meta name="author" content="Grade 2 Teacher">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .book-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cover-page {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .cover-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .cover-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .musical-notes {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.8;
+        }
+
+        .note-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .note-2 { top: 30%; right: 15%; animation-delay: 1s; }
+        .note-3 { bottom: 40%; left: 20%; animation-delay: 2s; }
+        .note-4 { bottom: 20%; right: 10%; animation-delay: 3s; }
+        .note-5 { top: 60%; left: 5%; animation-delay: 4s; }
+        .note-6 { top: 50%; right: 5%; animation-delay: 5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-30px) rotate(15deg); opacity: 1; }
+        }
+
+        .start-btn {
+            background: rgba(255,255,255,0.2);
+            border: 3px solid white;
+            color: white;
+            padding: 18px 35px;
+            font-size: 1.4rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .content {
+            display: none;
+            padding: 40px;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page {
+            margin-bottom: 60px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .page:hover {
+            transform: translateY(-2px);
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+
+        .page-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .toc {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .toc h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .toc-list {
+            list-style: none;
+            font-size: 1.2rem;
+        }
+
+        .toc-list li {
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .toc-list li:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .music-block {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .music-block:hover {
+            transform: translateY(-3px);
+        }
+
+        .music-block h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .block-icon {
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 5px solid #4ecdc4;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-box::before {
+            content: "💻";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .project-card h3 {
+            color: #2c3e50;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-card ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+
+        .project-card li {
+            margin: 8px 0;
+            font-size: 1.1rem;
+            padding: 5px;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #e17055;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .tip-box h3 {
+            color: #2c3e50;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .tip-box ul {
+            margin-left: 25px;
+        }
+
+        .tip-box li {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .character {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 15px;
+            animation: wiggle 3s infinite;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+
+        .fun-fact {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-weight: 500;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fun-fact::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .step-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-weight: bold;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .final-message {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .book-container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .cover-title {
+                font-size: 2.5rem;
+            }
+            
+            .cover-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .page {
+                padding: 20px;
+                margin-bottom: 40px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .navigation {
+                display: none;
+            }
+            
+            .musical-notes {
+                font-size: 1.5rem;
+            }
+            
+            .start-btn {
+                padding: 15px 25px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cover-page {
+                padding: 40px 20px;
+            }
+            
+            .cover-title {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .page {
+                padding: 15px;
+            }
+            
+            .page-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navigation, .start-btn {
+                display: none;
+            }
+            
+            .book-container {
+                box-shadow: none;
+                margin: 0;
+            }
+            
+            .page {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <!-- Cover Page -->
+        <div class="cover-page" id="cover">
+            <div class="musical-notes note-1">🎵</div>
+            <div class="musical-notes note-2">🎶</div>
+            <div class="musical-notes note-3">🎼</div>
+            <div class="musical-notes note-4">🎹</div>
+            <div class="musical-notes note-5">🥁</div>
+            <div class="musical-notes note-6">🎺</div>
+            
+            <h1 class="cover-title">🎵 Music Magic with PictoBlox 🎵</h1>
+            <p class="cover-subtitle">A Fun Adventure Book for Grade 2 Coders!</p>
+            <p style="font-size: 1.3rem; margin-bottom: 40px; font-weight: 300;">Learn to make music with colorful blocks!</p>
+            <button class="start-btn" onclick="startReading()" aria-label="Start reading the book">
+                🚀 Start My Musical Journey!
+            </button>
+        </div>
+
+        <!-- Book Content -->
+        <div class="content" id="content">
+            <!-- Table of Contents -->
+            <div class="page">
+                <div class="page-number">📖</div>
+                <div class="toc">
+                    <h2>🗂️ What's Inside This Magical Book?</h2>
+                    <ul class="toc-list" role="navigation" aria-label="Table of contents">
+                        <li onclick="scrollToPage(1)" role="button" tabindex="0">1. What are Music Blocks? 🎼</li>
+                        <li onclick="scrollToPage(2)" role="button" tabindex="0">2. Finding the Music Blocks 🔍</li>
+                        <li onclick="scrollToPage(3)" role="button" tabindex="0">3. Meet the Music Block Family 🎹</li>
+                        <li onclick="scrollToPage(4)" role="button" tabindex="0">4. Your First Musical Creation 🎯</li>
+                        <li onclick="scrollToPage(5)" role="button" tabindex="0">5. Amazing Musical Examples 🌟</li>
+                        <li onclick="scrollToPage(6)" role="button" tabindex="0">6. Cool Projects to Try 🚀</li>
+                        <li onclick="scrollToPage(7)" role="button" tabindex="0">7. Tips for Young Musicians 🌈</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Page 1: What are Music Blocks -->
+            <div class="page" id="page1">
+                <div class="page-number">1</div>
+                <h2 class="page-title">🎼 What are Music Blocks?</h2>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <div class="character">🐱</div>
+                    <div class="character">🤖</div>
+                    <div class="character">🐸</div>
+                </div>
+                
+                <p style="font-size: 1.4rem; margin: 25px 0; color: #2c3e50;">
+                    <strong>Hello, young musician!</strong> Music blocks are special <span style="color: #11998e; font-weight: bold; background: #e8f8f5; padding: 2px 8px; border-radius: 5px;">GREEN</span> blocks in PictoBlox that help your sprite (character) make awesome sounds and music!
+                </p>
+                
+                <div class="fun-fact">
+                    🎪 <strong>Fun Fact:</strong> Just like how you can make your sprite move and change colors, music blocks make your sprite sing, play instruments, and create beautiful melodies!
+                </div>
+                
+                <p style="font-size: 1.3rem; margin: 25px 0; color: #2c3e50;">
+                    Think of music blocks as <strong>magic sound boxes</strong> - when you use them, your computer becomes a musical instrument! 🎻🎺🥁
+                </p>
+                
+                <div class="tip-box">
+                    <strong>🌟 Important to Remember:</strong> Music blocks are found in the "Block Extensions" section, and you need to add the Music extension first before you can use these green music blocks.
+                </div>
+            </div>
+
+            <!-- Page 2: Finding Music Blocks -->
+            <div class="page" id="page2">
+                <div class="page-number">2</div>
+                <h2 class="page-title">🔍 Finding the Music Blocks</h2>
+                
+                <div class="step-container">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px; font-family: 'Fredoka', sans-serif; font-size: 1.6rem;">Follow these easy steps:</h3>
+                    
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>Open PictoBlox on your computer</div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>Look for the <strong>PURPLE</strong> section called "Block Extensions" 🟣</div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div>Click on "Block Extensions" to see different options</div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div>Find and click on "Music" to add music blocks 🎵</div>
+                    </div>
+                </div>
+                
+                <div class="fun-fact">
+                    🎨 <strong>Color Guide:</strong> The "Block Extensions" section is PURPLE, but once you add the Music extension, all the music blocks will be GREEN colored! 💚
+                </div>
+                
+                <div style="text-align: center; margin: 30px 0; font-size: 1.2rem; color: #666;">
+                    <em>Now you're ready to make music! 🎉</em>
+                </div>
+            </div>
+
+            <!-- Page 3: Music Block Family -->
+            <div class="page" id="page3">
+                <div class="page-number">3</div>
+                <h2 class="page-title">🎹 Meet the Music Block Family!</h2>
+                
+                <div class="music-block">
+                    <h3><span class="block-icon">🥁</span> Play Drum Block</h3>
+                    <p><strong>What it does:</strong> Plays drum sounds like "boom" and "tap"</p>
+                    <p><strong>Looks like:</strong> "play drum (1) Snare Drum for 0.25"</p>
+                    <p><strong>Cool fact:</strong> You can choose different drums - each number is a different drum sound! 🎵</p>
+                </div>
+
+                <div class="music-block">
+                    <h3><span class="block-icon">⏸️</span> Rest For Block</h3>
+                    <p><strong>What it does:</strong> Makes a pause or silence in your music</p>
+                    <p><strong>Looks like:</strong> "rest for 0.25 beats"</p>
+                    <p><strong>Cool fact:</strong> Like taking a breath between singing! 😮‍💨</p>
+                </div>
+
+                <div class="music-block">
+                    <h3><span class="block-icon">🎵</span> Play Note Block</h3>
+                    <p><strong>What it does:</strong> Plays musical notes (like pressing piano keys)</p>
+                    <p><strong>Looks like:</strong> "play note 60 for 0.25 beats"</p>
+                    <p><strong>Cool fact:</strong> 60 is middle C on the piano - the most important note! 🎹</p>
+                </div>
+
+                <div class="music-block">
+                    <h3><span class="block-icon">🎻</span> Set Instrument Block</h3>
+                    <p><strong>What it does:</strong> Changes what instrument sound you want</p>
+                    <p><strong>Looks like:</strong> "set instrument to (1) Piano"</p>
+                    <p><strong>Cool fact:</strong> Make your notes sound like piano, guitar, violin, or trumpet! 🎺</p>
+                </div>
+
+                <div class="music-block">
+                    <h3><span class="block-icon">⏰</span> Set Tempo Block</h3>
+                    <p><strong>What it does:</strong> Makes music faster or slower</p>
+                    <p><strong>Looks like:</strong> "set tempo to 60"</p>
+                    <p><strong>Cool fact:</strong> 60 = slow lullaby, 120 = walking speed, 180 = running fast! 🏃‍♂️</p>
+                </div>
+            </div>
+
+            <!-- Page 4: First Creation -->
+            <div class="page" id="page4">
+                <div class="page-number">4</div>
+                <h2 class="page-title">🎯 Your First Musical Creation!</h2>
+                
+                <div class="project-card">
+                    <h3>🥁 Project: "My First Drum Beat"</h3>
+                    
+                    <p style="font-size: 1.3rem; margin: 20px 0; color: #2c3e50;"><strong>What you'll need:</strong></p>
+                    <ul style="margin-left: 25px; font-size: 1.2rem; color: #2c3e50;">
+                        <li>1 sprite (like the cat 🐱)</li>
+                        <li>1 "play drum" block (green, from Music extension)</li>
+                        <li>1 "when clicked" block (yellow, from Events)</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <strong>Super Easy Steps:</strong><br><br>
+                        1️⃣ Add the Music extension from Block Extensions<br>
+                        2️⃣ Drag the yellow "when clicked" block to workspace<br>
+                        3️⃣ Drag a green "play drum" block underneath it<br>
+                        4️⃣ Click the green flag to hear your drum! 🚩
+                    </div>
+                    
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 15px; margin-top: 25px; border-left: 5px solid #4caf50;">
+                        <strong>🎉 What happens:</strong> When you click the green flag, your sprite will make an awesome drum beat sound!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 5: Amazing Examples -->
+            <div class="page" id="page5">
+                <div class="page-number">5</div>
+                <h2 class="page-title">🌟 Amazing Musical Examples!</h2>
+                
+                <div class="project-card">
+                    <h3>🎂 Happy Birthday Song</h3>
+                    <div class="example-box">
+When [green flag] clicked<br>
+Set instrument to (1) Piano<br>
+Play note [60] for [1] beats  (Hap-)<br>
+Play note [60] for [0.5] beats  (py)<br>
+Play note [67] for [1] beats  (Birth-)<br>
+Play note [65] for [1] beats  (day)<br>
+Play note [69] for [2] beats  (to you!)
+                    </div>
+                    <p style="margin-top: 15px; color: #666; font-style: italic;">🎈 Perfect for birthday parties!</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>🥁 Drum Party</h3>
+                    <div class="example-box">
+When [space key] pressed<br>
+Play drum (1) Snare Drum for [0.5]<br>
+Rest for [0.25] beats<br>
+Play drum (2) Bass Drum for [0.5]<br>
+Rest for [0.25] beats<br>
+Play drum (3) Side Stick for [0.5]
+                    </div>
+                    <p style="margin-top: 15px; color: #666; font-style: italic;">🎉 Press spacebar to start the party!</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>⚡ Fast and Slow Music</h3>
+                    <div class="example-box">
+When [green flag] clicked<br>
+Set tempo to [60]  (slow like a turtle 🐢)<br>
+Play note [60] for [1] beats<br>
+Change tempo by [60]  (now faster! 🏃)<br>
+Play note [64] for [1] beats<br>
+Change tempo by [60]  (super fast! ⚡)<br>
+Play note [67] for [1] beats
+                    </div>
+                    <p style="margin-top: 15px; color: #666; font-style: italic;">🏃‍♀️ Watch the music speed up!</p>
+                </div>
+            </div>
+
+            <!-- Page 6: Cool Projects -->
+            <div class="page" id="page6">
+                <div class="page-number">6</div>
+                <h2 class="page-title">🚀 Cool Projects to Try!</h2>
+                
+                <div class="project-card">
+                    <h3>🥁 Musical Drums</h3>
+                    <p><strong>Goal:</strong> Make different drum sounds with different keys!</p>
+                    <ul>
+                        <li>Press 'A' = Snare Drum 🥁</li>
+                        <li>Press 'B' = Bass Drum 🥁</li>
+                        <li>Press 'C' = Side Stick 🥁</li>
+                    </ul>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 10px; margin-top: 15px; border-left: 4px solid #ffc107;">
+                        <strong>💡 Tip:</strong> You'll need 3 different "when key pressed" blocks!
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🎹 Piano Sprite</h3>
+                    <p><strong>Goal:</strong> Turn your sprite into a piano!</p>
+                    <ul>
+                        <li>Press 1 = play note 60 (C) 🎵</li>
+                        <li>Press 2 = play note 62 (D) 🎵</li>
+                        <li>Press 3 = play note 64 (E) 🎵</li>
+                    </ul>
+                    <div class="tip-box">
+                        💡 <strong>Don't forget:</strong> Use "set instrument to Piano" first to make it sound like a real piano!
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🎧 Tempo DJ</h3>
+                    <p><strong>Goal:</strong> Make music that gets faster and faster!</p>
+                    <ul>
+                        <li>Start with slow tempo (60) 🐌</li>
+                        <li>Play some notes 🎵</li>
+                        <li>Change tempo by +30 📈</li>
+                        <li>Keep making it faster! ⚡</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>🎻 Instrument Switcher</h3>
+                    <p><strong>Goal:</strong> Play the same song with different instruments!</p>
+                    <ul>
+                        <li>Play a melody with Piano 🎹</li>
+                        <li>Change to Guitar and play again 🎸</li>
+                        <li>Try with Violin too! 🎻</li>
+                        <li>Compare how they sound different! 👂</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Page 7: Tips -->
+            <div class="page" id="page7">
+                <div class="page-number">7</div>
+                <h2 class="page-title">🌈 Tips for Young Musicians!</h2>
+                
+                <div class="tip-box">
+                    <h3>🎯 Getting Started Tips</h3>
+                    <ul>
+                        <li>Start with just one music block - don't rush! 🚶‍♀️</li>
+                        <li>Always test your project by clicking the green flag 🚩</li>
+                        <li>If you don't hear anything, check your computer's volume! 🔊</li>
+                        <li>Save your work often so you don't lose it! 💾</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h3>🎵 Making Beautiful Music</h3>
+                    <ul>
+                        <li>Use "rest" blocks between notes to create rhythm ⏸️</li>
+                        <li>Try different drum numbers - each is a different sound! 🥁</li>
+                        <li>Mix instruments and drums for amazing effects! ✨</li>
+                        <li>Experiment with different note numbers to find cool sounds 🎶</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h3>🎨 Creative Ideas</h3>
+                    <ul>
+                        <li>Make your sprite change costumes with each sound 👔👗</li>
+                        <li>Create a story that uses music (like rain sounds, bird songs) 🌧️🐦</li>
+                        <li>Try making your sprite dance while playing music! 💃</li>
+                        <li>Add colorful backgrounds that change with the beat! 🌈</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h3>🔧 Problem Solving</h3>
+                    <ul>
+                        <li><strong>No sound?</strong> Check volume, speakers, and make sure Music extension is added 🔧</li>
+                        <li><strong>Too fast?</strong> Add "rest" blocks between sounds or lower the tempo ⏰</li>
+                        <li><strong>Want different sounds?</strong> Try changing the instrument or drum numbers 🎛️</li>
+                        <li><strong>Music sounds weird?</strong> Check if your blocks are in the right order 📝</li>
+                    </ul>
+                </div>
+
+                <div class="fun-fact" style="text-align: center; font-size: 1.4rem; margin: 40px 0;">
+                    🏆 <strong>Remember: Practice Makes Perfect!</strong><br><br>
+                    There are no wrong sounds in music - only creative ones! Every great musician started by experimenting and having fun! 🎉✨
+                </div>
+
+                <div class="final-message">
+                    🎵 <strong>Congratulations!</strong> 🎵<br><br>
+                    You've learned all about Music Blocks in PictoBlox!<br>
+                    Now go create amazing musical projects and share them with your friends!<br><br>
+                    <strong>Happy Coding and Music Making!</strong> 🚀🎶
+                </div>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <button class="start-btn" onclick="scrollToTop()" style="background: linear-gradient(45deg, #4ecdc4, #44a08d);">
+                        🔝 Back to Top
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="scrollToTop()" title="Back to Top" aria-label="Back to top">⬆️</button>
+        <button class="nav-btn" onclick="toggleContent()" title="Table of Contents" aria-label="Toggle table of contents">📚</button>
+    </div>
+
+    <script>
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBook();
+        });
+
+        function initializeBook() {
+            // Add click events to table of contents
+            const tocItems = document.querySelectorAll('.toc-list li');
+            tocItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.background = 'rgba(255,255,255,0.2)';
+                    setTimeout(() => {
+                        this.style.background = '';
+                    }, 300);
+                });
+                
+                // Add keyboard support
+                item.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+
+            // Add smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+        }
+
+        function startReading() {
+            const cover = document.getElementById('cover');
+            const content = document.getElementById('content');
+            
+            // Add loading state
+            const btn = document.querySelector('.start-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="loading"></span> Loading...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                cover.style.display = 'none';
+                content.classList.add('active');
+                
+                // Reset button (in case user goes back)
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 800);
+        }
+
+        function scrollToPage(pageNum) {
+            const page = document.getElementById('page' + pageNum);
+            if (page) {
+                page.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                // Add highlight effect
+                page.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    page.style.transform = '';
+                }, 300);
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ 
+                top: 0, 
+                behavior: 'smooth' 
+            });
+        }
+
+        function toggleContent() {
+            const cover = document.getElementById('cover');
+            const content = document.getElementById('content');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                cover.style.display = 'block';
+            } else {
+                cover.style.display = 'none';
+                content.classList.add('active');
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'Escape':
+                    toggleContent();
+                    break;
+                case 'Home':
+                    scrollToTop();
+                    break;
+                case 'ArrowUp':
+                    if (e.ctrlKey) {
+                        e.preventDefault();
+                        scrollToTop();
+                    }
+                    break;
+            }
+        });
+
+        // Add intersection observer for page animations
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.opacity = '0';
+                page.style.transform = 'translateY(20px)';
+                page.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(page);
+            });
+        }
+
+        // Add service worker for offline functionality (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(function(registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+
+        // Error handling for audio
+        window.addEventListener('error', function(e) {
+            if (e.target.tagName === 'AUDIO') {
+                console.log('Audio error handled');
+            }
+        });
+
+        // Analytics tracking (you can add your own analytics code here)
+        function trackEvent(eventName, properties = {}) {
+            // Add your analytics tracking code here
+            console.log('Event tracked:', eventName, properties);
+        }
+
+        // Track page views
+        function trackPageView(pageNumber) {
+            trackEvent('page_view', { page: pageNumber });
+        }
+
+        // Add click tracking to navigation
+        document.querySelectorAll('[onclick*="scrollToPage"]').forEach(element => {
+            element.addEventListener('click', function() {
+                const pageMatch = this.getAttribute('onclick').match(/scrollToPage\((\d+)\)/);
+                if (pageMatch) {
+                    trackPageView(pageMatch[1]);
+                }
+            });
+        });
+    </script>
+
+    <!-- Optional: Add structured data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": "PictoBlox Music Adventures",
+        "description": "Interactive children's book teaching Grade 2 students how to use Music Blocks in PictoBlox",
+        "author": {
+            "@type": "Person",
+            "name": "Grade 2 Teacher"
+        },
+        "educationalUse": "instruction",
+        "educationalRole": "student",
+        "typicalAgeRange": "6-8",
+        "learningResourceType": "interactive book",
+        "interactivityType": "active",
+        "educationalLevel": "grade 2"
+    }
+    </script>
+</body>
+</html>
